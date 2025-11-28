@@ -1,0 +1,188 @@
+/* ==============================
+GLOBAL WRAPPER
+============================== */
+.landing-container {
+width: 100%;
+min-height: 100vh;
+background: #eef3ff;
+display: flex;
+flex-direction: column;
+align-items: center;
+font-family: "Segoe UI", sans-serif;
+}
+
+/* ==============================
+HERO BANNER
+============================== */
+.landing-hero {
+width: 100%;
+padding: 80px 0;
+background: linear-gradient(135deg, #2952e3, #172c91);
+color: white;
+position: relative;
+overflow: hidden;
+display: flex;
+justify-content: center;
+}
+
+.landing-hero-inner {
+max-width: 1000px;
+text-align: center;
+padding: 0 20px;
+}
+
+.hero-logo {
+width: 90px;
+margin-bottom: 20px;
+}
+
+.hero-title {
+font-size: 38px;
+font-weight: 800;
+letter-spacing: .5px;
+line-height: 1.25;
+}
+
+.hero-subtitle {
+margin-top: 16px;
+font-size: 18px;
+opacity: .95;
+font-weight: 300;
+}
+
+/* ==============================
+BUTTONS
+============================== */
+.hero-actions {
+margin-top: 28px;
+display: flex;
+justify-content: center;
+gap: 16px;
+flex-wrap: wrap;
+}
+
+.hero-btn {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 12px 20px;
+border-radius: 10px;
+font-weight: 600;
+background: white;
+color: #142e8d;
+text-decoration: none;
+box-shadow: 0 4px 12px rgba(255,255,255,0.25);
+transition: 0.25s;
+}
+
+.hero-btn:hover {
+background: #e9efff;
+}
+
+/* Secondary button */
+.hero-btn.secondary {
+background: #dce6ff;
+}
+
+.hero-btn.secondary:hover {
+background: #eff4ff;
+}
+
+/* "Explore services" */
+.hero-browse {
+margin-top: 32px;
+}
+
+.hero-link {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+color: #cfe0ff;
+text-decoration: none;
+transition: 0.25s;
+}
+
+.hero-link:hover {
+color: #fff;
+}
+
+/* ==============================
+BACKGROUND DECORATIONS
+============================== */
+.bg-circle {
+position: absolute;
+border-radius: 50%;
+filter: blur(75px);
+}
+
+.circle-a {
+top: -50px;
+right: -40px;
+width: 260px;
+height: 260px;
+background: rgba(100, 150, 255, 0.25);
+}
+
+.circle-b {
+bottom: -60px;
+left: -40px;
+width: 300px;
+height: 300px;
+background: rgba(150, 190, 255, 0.18);
+}
+
+/* ==============================
+SERVICE SECTION
+============================== */
+.service-section {
+max-width: 1100px;
+width: 100%;
+margin: 70px auto;
+padding: 0 24px;
+}
+
+.service-heading {
+font-size: 28px;
+font-weight: 700;
+text-align: center;
+color: #1f2a44;
+margin-bottom: 40px;
+}
+
+/* Grid list */
+.service-grid {
+display: grid;
+gap: 24px;
+grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* Card */
+.service-card {
+background: white;
+padding: 28px;
+border-radius: 16px;
+text-align: center;
+box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+transition: 0.25s;
+cursor: pointer;
+}
+
+.service-card:hover {
+box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.service-icon {
+color: #224cc9;
+}
+
+.service-title {
+margin-top: 14px;
+font-size: 18px;
+font-weight: 600;
+}
+
+.service-desc {
+margin-top: 6px;
+font-size: 14px;
+color: #66708b;
+}

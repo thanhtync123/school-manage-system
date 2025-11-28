@@ -1,0 +1,531 @@
+<html><head><meta charset="utf-8"/><title>Hệ thống giáo dục - Test Report</title><style type="text/css">html,
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+body {
+  padding: 2rem 1rem;
+  font-size: 0.85rem;
+}
+.jesthtml-content {
+  margin: 0 auto;
+  max-width: 70rem;
+}
+header {
+  display: flex;
+  align-items: center;
+}
+#title {
+  margin: 0;
+  flex-grow: 1;
+}
+#logo {
+  height: 4rem;
+}
+#timestamp {
+  color: #777;
+  margin-top: 0.5rem;
+}
+
+/** SUMMARY */
+#summary {
+  color: #333;
+  margin: 2rem 0;
+  display: flex;
+  font-family: monospace;
+  font-size: 1rem;
+}
+#summary > div {
+  margin-right: 2rem;
+  background: #eee;
+  padding: 1rem;
+  min-width: 15rem;
+}
+#summary > div:last-child {
+  margin-right: 0;
+}
+@media only screen and (max-width: 720px) {
+  #summary {
+    flex-direction: column;
+  }
+  #summary > div {
+    margin-right: 0;
+    margin-top: 2rem;
+  }
+  #summary > div:first-child {
+    margin-top: 0;
+  }
+}
+
+.summary-total {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.summary-passed {
+  color: #4f8a10;
+  border-left: 0.4rem solid #4f8a10;
+  padding-left: 0.5rem;
+}
+.summary-failed,
+.summary-obsolete-snapshots {
+  color: #d8000c;
+  border-left: 0.4rem solid #d8000c;
+  padding-left: 0.5rem;
+}
+.summary-pending {
+  color: #9f6000;
+  border-left: 0.4rem solid #9f6000;
+  padding-left: 0.5rem;
+}
+.summary-empty {
+  color: #999;
+  border-left: 0.4rem solid #999;
+}
+
+.test-result {
+  padding: 1rem;
+  margin-bottom: 0.25rem;
+}
+.test-result:last-child {
+  border: 0;
+}
+.test-result.passed {
+  background-color: #dff2bf;
+  color: #4f8a10;
+}
+.test-result.failed {
+  background-color: #ffbaba;
+  color: #d8000c;
+}
+.test-result.pending {
+  background-color: #ffdf61;
+  color: #9f6000;
+}
+
+.test-info {
+  display: flex;
+  justify-content: space-between;
+}
+.test-suitename {
+  width: 20%;
+  text-align: left;
+  font-weight: bold;
+  word-break: break-word;
+}
+.test-title {
+  width: 40%;
+  text-align: left;
+  font-style: italic;
+}
+.test-status {
+  width: 20%;
+  text-align: right;
+}
+.test-duration {
+  width: 10%;
+  text-align: right;
+  font-size: 0.75rem;
+}
+
+.failureMessages {
+  padding: 0 1rem;
+  margin-top: 1rem;
+  border-top: 1px dashed #d8000c;
+}
+.failureMessages.suiteFailure {
+  border-top: none;
+}
+.failureMsg {
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+
+.suite-container {
+  margin-bottom: 2rem;
+}
+.suite-container > input[type="checkbox"] {
+  position: absolute;
+  left: -100vw;
+}
+.suite-container label {
+  display: block;
+}
+.suite-container .suite-tests {
+  overflow-y: hidden;
+  height: 0;
+}
+.suite-container > input[type="checkbox"]:checked ~ .suite-tests {
+  height: auto;
+  overflow: visible;
+}
+.suite-info {
+  padding: 1rem;
+  background-color: #eee;
+  color: #777;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+.suite-info:hover {
+  background-color: #ddd;
+  cursor: pointer;
+}
+.suite-info .suite-path {
+  word-break: break-all;
+  flex-grow: 1;
+  font-family: monospace;
+  font-size: 1rem;
+}
+.suite-info .suite-time {
+  margin-left: 0.5rem;
+  padding: 0.2rem 0.3rem;
+  font-size: 0.75rem;
+}
+.suite-info .suite-time.warn {
+  background-color: #d8000c;
+  color: #fff;
+}
+.suite-info:before {
+  content: "\2303";
+  display: inline-block;
+  margin-right: 0.5rem;
+  transform: rotate(0deg);
+}
+.suite-container > input[type="checkbox"]:checked ~ label .suite-info:before {
+  transform: rotate(180deg);
+}
+
+/* CONSOLE LOGS */
+.suite-consolelog {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: #efefef;
+}
+.suite-consolelog-header {
+  font-weight: bold;
+}
+.suite-consolelog-item {
+  padding: 0.5rem;
+}
+.suite-consolelog-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-consolelog-item-origin {
+  color: #777;
+  font-weight: bold;
+}
+.suite-consolelog-item-message {
+  color: #000;
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+
+/* OBSOLETE SNAPSHOTS */
+.suite-obsolete-snapshots {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: #ffbaba;
+  color: #d8000c;
+}
+.suite-obsolete-snapshots-header {
+  font-weight: bold;
+}
+.suite-obsolete-snapshots-item {
+  padding: 0.5rem;
+}
+.suite-obsolete-snapshots-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-obsolete-snapshots-item-message {
+  color: #000;
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+</style></head><body><div class="jesthtml-content"><header><h1 id="title">Hệ thống giáo dục - Test Report</h1></header><div id="metadata-container"><div id="timestamp">Started: 2025-11-15 20:28:19</div><div id="summary"><div id="suite-summary"><div class="summary-total">Suites (13)</div><div class="summary-passed  summary-empty">0 passed</div><div class="summary-failed ">13 failed</div><div class="summary-pending  summary-empty">0 pending</div></div><div id="test-summary"><div class="summary-total">Tests (11)</div><div class="summary-passed  summary-empty">0 passed</div><div class="summary-failed ">11 failed</div><div class="summary-pending  summary-empty">0 pending</div></div></div></div><div id="suite-1" class="suite-container"><input id="collapsible-0" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-0"><div class="suite-info"><div class="suite-path">C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\studentService.test.js</div><div class="suite-time">1.129s</div></div></label><div class="suite-tests"><div class="test-result failed"><div class="test-info"><div class="test-suitename">Student Service</div><div class="test-title">should list all students</div><div class="test-status">failed</div><div class="test-duration">0.004s</div></div><div class="failureMessages"> <pre class="failureMsg">TypeError: _studentService.default.listStudents is not a function
+    at Object.listStudents (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\studentService.test.js:15:41)
+    at Promise.then.completed (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:444:34)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">Student Service</div><div class="test-title">should get student by ID</div><div class="test-status">failed</div><div class="test-duration">0.001s</div></div><div class="failureMessages"> <pre class="failureMsg">TypeError: _studentService.default.getStudent is not a function
+    at Object.getStudent (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\studentService.test.js:20:36)
+    at Promise.then.completed (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:444:34)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">Student Service</div><div class="test-title">should add a new student</div><div class="test-status">failed</div><div class="test-duration">0.001s</div></div><div class="failureMessages"> <pre class="failureMsg">TypeError: _studentService.default.addStudent is not a function
+    at Object.addStudent (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\studentService.test.js:36:26)
+    at Promise.then.completed (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:444:34)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">Student Service</div><div class="test-title">should update student data</div><div class="test-status">failed</div><div class="test-duration">0.001s</div></div><div class="failureMessages"> <pre class="failureMsg">TypeError: _studentService.default.updateStudent is not a function
+    at Object.updateStudent (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\studentService.test.js:42:26)
+    at Promise.then.completed (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:444:34)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">Student Service</div><div class="test-title">should delete a student</div><div class="test-status">failed</div><div class="test-duration">0.001s</div></div><div class="failureMessages"> <pre class="failureMsg">TypeError: _studentService.default.deleteStudent is not a function
+    at Object.deleteStudent (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\studentService.test.js:48:26)
+    at Promise.then.completed (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:444:34)</pre></div></div></div></div><div id="suite-2" class="suite-container"><input id="collapsible-1" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-1"><div class="suite-info"><div class="suite-path">C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\syncService.test.js</div><div class="suite-time">0s</div></div></label><div class="suite-tests"><div class="test-result failed"><div class="failureMessages suiteFailure"> <pre class="failureMsg">  ● Test suite failed to run
+
+    Cannot find module '../services/syncService' from 'src/__tests__/unit/syncService.test.js'
+
+    &gt; 1 | import syncService from '../services/syncService';
+        | ^
+      2 | import localforage from 'localforage';
+      3 | import axios from 'axios';
+      4 | import { students } from './mocks/sampleData';
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/__tests__/unit/syncService.test.js:1:1)
+</pre></div></div></div></div><div id="suite-3" class="suite-container"><input id="collapsible-2" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-2"><div class="suite-info"><div class="suite-path">C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\schoolService.test.js</div><div class="suite-time">0.153s</div></div></label><div class="suite-tests"><div class="test-result failed"><div class="test-info"><div class="test-suitename">School Service</div><div class="test-title">should list all schools</div><div class="test-status">failed</div><div class="test-duration">0.001s</div></div><div class="failureMessages"> <pre class="failureMsg">TypeError: _schoolService.default.listSchools is not a function
+    at Object.listSchools (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\schoolService.test.js:15:40)
+    at Promise.then.completed (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:444:34)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">School Service</div><div class="test-title">should get school by ID</div><div class="test-status">failed</div><div class="test-duration">0.001s</div></div><div class="failureMessages"> <pre class="failureMsg">TypeError: _schoolService.default.getSchool is not a function
+    at Object.getSchool (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\schoolService.test.js:22:40)
+    at Promise.then.completed (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:444:34)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">School Service</div><div class="test-title">should validate school data format</div><div class="test-status">failed</div><div class="test-duration">0.001s</div></div><div class="failureMessages"> <pre class="failureMsg">TypeError: _schoolService.default.listSchools is not a function
+    at Object.listSchools (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\schoolService.test.js:27:44)
+    at Promise.then.completed (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:444:34)</pre></div></div></div></div><div id="suite-4" class="suite-container"><input id="collapsible-3" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-3"><div class="suite-info"><div class="suite-path">C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\promotionService.test.js</div><div class="suite-time">0s</div></div></label><div class="suite-tests"><div class="test-result failed"><div class="failureMessages suiteFailure"> <pre class="failureMsg">  ● Test suite failed to run
+
+    Cannot find module '../services/promotionService' from 'src/__tests__/unit/promotionService.test.js'
+
+    &gt; 1 | import promotionService from '../services/promotionService';
+        | ^
+      2 | import localforage from 'localforage';
+      3 | import { students } from './mocks/sampleData';
+      4 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/__tests__/unit/promotionService.test.js:1:1)
+</pre></div></div></div></div><div id="suite-5" class="suite-container"><input id="collapsible-4" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-4"><div class="suite-info"><div class="suite-path">C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\portfolioService.test.js</div><div class="suite-time">0s</div></div></label><div class="suite-tests"><div class="test-result failed"><div class="failureMessages suiteFailure"> <pre class="failureMsg">  ● Test suite failed to run
+
+    Cannot find module '../config/db' from 'src/services/portfolioService.js'
+
+    Require stack:
+      src/services/portfolioService.js
+      src/__tests__/unit/portfolioService.test.js
+
+      4 | // Thiết kế theo chuẩn modular và dễ tích hợp với các hệ thống của Bộ GDĐT
+      5 |
+    &gt; 6 | const db = require('../config/db');
+        |            ^
+      7 |
+      8 | class PortfolioService {
+      9 |   // Tạo hồ sơ mới cho học sinh
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/services/portfolioService.js:6:12)
+      at Object.require (src/__tests__/unit/portfolioService.test.js:2:1)
+</pre></div></div></div></div><div id="suite-6" class="suite-container"><input id="collapsible-5" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-5"><div class="suite-info"><div class="suite-path">C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\conductService.test.js</div><div class="suite-time">0s</div></div></label><div class="suite-tests"><div class="test-result failed"><div class="failureMessages suiteFailure"> <pre class="failureMsg">  ● Test suite failed to run
+
+    Cannot find module '../../services/conductService' from 'src/__tests__/unit/conductService.test.js'
+
+      1 | // __tests__/unit/conductService.test.js
+    &gt; 2 | import conductService from '../../services/conductService';
+        | ^
+      3 | import localforage from '../mocks/localforageMock';
+      4 | import { students } from '../mocks/sampleData';
+      5 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/__tests__/unit/conductService.test.js:2:1)
+</pre></div></div></div></div><div id="suite-7" class="suite-container"><input id="collapsible-6" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-6"><div class="suite-info"><div class="suite-path">C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\e2eService.test.js</div><div class="suite-time">0s</div></div></label><div class="suite-tests"><div class="test-result failed"><div class="failureMessages suiteFailure"> <pre class="failureMsg">  ● Test suite failed to run
+
+    Cannot find module '../services/promotionService' from 'src/__tests__/unit/e2eService.test.js'
+
+    &gt; 1 | import promotionService from '../services/promotionService';
+        | ^
+      2 | import backupService from '../services/backupService';
+      3 | import syncService from '../services/syncService';
+      4 | import localforage from 'localforage';
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/__tests__/unit/e2eService.test.js:1:1)
+</pre></div></div></div></div><div id="suite-8" class="suite-container"><input id="collapsible-7" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-7"><div class="suite-info"><div class="suite-path">C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\backupService.test.js</div><div class="suite-time">0s</div></div></label><div class="suite-tests"><div class="test-result failed"><div class="failureMessages suiteFailure"> <pre class="failureMsg">  ● Test suite failed to run
+
+    Cannot find module '../services/backupService' from 'src/__tests__/unit/backupService.test.js'
+
+    &gt; 1 | import backupService from '../services/backupService';
+        | ^
+      2 | import localforage from 'localforage';
+      3 | import { students, teachers } from './mocks/sampleData';
+      4 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/__tests__/unit/backupService.test.js:1:1)
+</pre></div></div></div></div><div id="suite-9" class="suite-container"><input id="collapsible-8" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-8"><div class="suite-info"><div class="suite-path">C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\awardsService.test.js</div><div class="suite-time">0s</div></div></label><div class="suite-tests"><div class="test-result failed"><div class="failureMessages suiteFailure"> <pre class="failureMsg">  ● Test suite failed to run
+
+    Cannot find module '../../services/awardsService' from 'src/__tests__/unit/awardsService.test.js'
+
+      1 | // __tests__/unit/awardsService.test.js
+    &gt; 2 | import awardsService from '../../services/awardsService';
+        | ^
+      3 | import localforage from '../mocks/localforageMock';
+      4 | import { awards, students } from '../mocks/sampleData';
+      5 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/__tests__/unit/awardsService.test.js:2:1)
+</pre></div></div></div></div><div id="suite-10" class="suite-container"><input id="collapsible-9" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-9"><div class="suite-info"><div class="suite-path">C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\autoSyncService.test.js</div><div class="suite-time">0.63s</div></div></label><div class="suite-tests"><div class="test-result failed"><div class="test-info"><div class="test-suitename">Auto-Sync Service</div><div class="test-title">should push and pull collections successfully</div><div class="test-status">failed</div><div class="test-duration">0.001s</div></div><div class="failureMessages"> <pre class="failureMsg">ReferenceError: localStorage is not defined
+    at Object.localStorage (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\services\syncService.js:18:14)
+    at Object._getDeviceId [as getMeta] (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\services\syncService.js:12:70)
+    at Object.syncCollections (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\services\syncService.js:59:18)
+    at Object.&lt;anonymous&gt; (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\autoSyncService.test.js:18:20)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">Auto-Sync Service</div><div class="test-title">should perform auto-sync periodically</div><div class="test-status">failed</div><div class="test-duration">0.41s</div></div><div class="failureMessages"> <pre class="failureMsg">ReferenceError: localStorage is not defined
+    at Object.localStorage (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\services\syncService.js:18:14)
+    at Object._getDeviceId [as getMeta] (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\services\syncService.js:12:70)
+    at Object.syncCollections (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\services\syncService.js:59:18)
+    at Timeout._onTimeout (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\autoSyncService.test.js:27:7)</pre><pre class="failureMsg">ReferenceError: localStorage is not defined
+    at Object.localStorage (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\services\syncService.js:18:14)
+    at Object._getDeviceId [as getMeta] (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\services\syncService.js:12:70)
+    at Object.syncCollections (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\services\syncService.js:59:18)
+    at Timeout._onTimeout (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\autoSyncService.test.js:27:7)</pre><pre class="failureMsg">ReferenceError: localStorage is not defined
+    at Object.localStorage (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\services\syncService.js:18:14)
+    at Object._getDeviceId [as getMeta] (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\services\syncService.js:12:70)
+    at Object.syncCollections (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\services\syncService.js:59:18)
+    at Timeout._onTimeout (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\autoSyncService.test.js:27:7)</pre><pre class="failureMsg">Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 3
+Received: 0
+    at Object.toBe (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\autoSyncService.test.js:33:23)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">Auto-Sync Service</div><div class="test-title">should backup before sync</div><div class="test-status">failed</div><div class="test-duration">0.001s</div></div><div class="failureMessages"> <pre class="failureMsg">Error: Property `backup` does not exist in the provided object
+    at ModuleMocker.spyOn (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-mock\build\index.js:731:13)
+    at Object.spyOn (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\unit\autoSyncService.test.js:37:28)
+    at Promise.then.completed (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\node_modules\jest-runner\build\runTest.js:444:34)</pre></div></div></div></div><div id="suite-11" class="suite-container"><input id="collapsible-10" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-10"><div class="suite-info"><div class="suite-path">C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\e2e\e2eService.pipeline.test.js</div><div class="suite-time">0s</div></div></label><div class="suite-tests"><div class="test-result failed"><div class="failureMessages suiteFailure"> <pre class="failureMsg">  ● Test suite failed to run
+
+    Cannot find module '../services/promotionService' from 'src/__tests__/e2e/e2eService.pipeline.test.js'
+
+      1 | // e2eService.pipeline.test.js
+    &gt; 2 | import promotionService from '../services/promotionService';
+        | ^
+      3 | import backupService from '../services/backupService';
+      4 | import syncService from '../services/syncService';
+      5 | import localforage from 'localforage';
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/__tests__/e2e/e2eService.pipeline.test.js:2:1)
+</pre></div></div></div></div><div id="suite-12" class="suite-container"><input id="collapsible-11" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-11"><div class="suite-info"><div class="suite-path">C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\e2e\e2eService.edge.test.js</div><div class="suite-time">0s</div></div></label><div class="suite-tests"><div class="test-result failed"><div class="failureMessages suiteFailure"> <pre class="failureMsg">  ● Test suite failed to run
+
+    Cannot find module '../services/promotionService' from 'src/__tests__/e2e/e2eService.edge.test.js'
+
+      1 | // e2eService.edge.test.js
+    &gt; 2 | import promotionService from '../services/promotionService';
+        | ^
+      3 | import backupService from '../services/backupService';
+      4 | import syncService from '../services/syncService';
+      5 | import localforage from 'localforage';
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/__tests__/e2e/e2eService.edge.test.js:2:1)
+</pre></div></div></div></div><div id="suite-13" class="suite-container"><input id="collapsible-12" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-12"><div class="suite-info"><div class="suite-path">C:\Users\WIN 11\Downloads\edu-mekong-starter\edu-mekong\src\__tests__\e2e\e2eService.advancedPipeline.test.js</div><div class="suite-time">0s</div></div></label><div class="suite-tests"><div class="test-result failed"><div class="failureMessages suiteFailure"> <pre class="failureMsg">  ● Test suite failed to run
+
+    Cannot find module '../services/promotionService' from 'src/__tests__/e2e/e2eService.advancedPipeline.test.js'
+
+      2 | import fs from 'fs';
+      3 | import path from 'path';
+    &gt; 4 | import promotionService from '../services/promotionService';
+        | ^
+      5 | import backupService from '../services/backupService';
+      6 | import syncService from '../services/syncService';
+      7 | import localforage from 'localforage';
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/__tests__/e2e/e2eService.advancedPipeline.test.js:4:1)
+</pre></div></div></div></div></div></body></html>

@@ -1,0 +1,1 @@
+{"version":3,"file":"logger.middleware.js","sourceRoot":"","sources":["../../src/middlewares/logger.middleware.ts"],"names":[],"mappings":";;;;;AAGA,gCAOC;AATD,6DAAqC;AAErC,SAAwB,aAAa,CACnC,GAAY,EACZ,GAAa,EACb,IAAkB;IAElB,gBAAM,CAAC,IAAI,CAAC,GAAG,GAAG,CAAC,MAAM,IAAI,GAAG,CAAC,WAAW,EAAE,CAAC,CAAC;IAChD,IAAI,EAAE,CAAC;AACT,CAAC"}

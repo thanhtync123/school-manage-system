@@ -1,0 +1,133 @@
+/* Background full screen */
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  padding: 20px;
+}
+
+/* The form */
+.register-form {
+  background-color: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Title */
+.register-form h2 {
+  font-size: 1.8rem;
+  text-align: center;
+  background: linear-gradient(to right, #8b5cf6, #ec4899, #f43f5e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 5px;
+}
+
+/* Labels */
+.register-form label {
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+/* Inputs */
+.register-form input,
+.register-form select {
+  padding: 10px;
+  border-radius: 10px;
+  background-color: #0f172a;
+  color: #fff;
+  border: 1px solid #334155;
+  outline: none;
+}
+
+.register-form input:focus,
+.register-form select:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, .4);
+}
+
+/* Password toolbar */
+.password-tools {
+  display: flex;
+  gap: 10px;
+}
+
+.password-tools button {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 6px 10px;
+  background-color: #1e293b;
+  color: #e2e8f0;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.password-tools button:hover {
+  background-color: #334155;
+}
+
+/* Password box (eye icon) */
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  width: 100%;
+}
+
+.toggle-eye {
+  position: absolute;
+  right: 14px;
+  top: 8px;
+  cursor: pointer;
+  color: #f1f5f9;
+}
+
+/* Strength line */
+.strength-line {
+  color: #e2e8f0;
+}
+
+.strong {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.medium {
+  color: #fde047;
+  font-weight: 600;
+}
+
+.weak {
+  color: #f87171;
+  font-weight: 600;
+}
+
+/* Submit button */
+.submit-btn {
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(to right, #8b5cf6, #ec4899, #f43f5e);
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  transform: scale(1.04);
+}

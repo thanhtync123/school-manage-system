@@ -1,0 +1,27 @@
+// src/components/_imports.js
+export { default as SchoolForm } from "./SchoolForm";
+export { default as StudentForm } from "./StudentForm";
+export { default as StudentList } from "./StudentList";
+export { default as TeacherForm } from "./TeacherForm";
+export { default as TeacherList } from "./principal/TeacherList";
+export { default as IncidentForm } from "./IncidentForm";
+export { default as IncidentList } from "./IncidentList";
+export { default as ScoreForm } from "./ScoreForm";
+export { default as ScoreList } from "./ScoreList";
+export { default as ActivityForm } from "./ActivityForm";
+export { default as ActivityList } from "./ActivityList";
+export { default as AwardForm } from "./AwardForm";
+export { default as AwardList } from "./AwardList";
+export { default as ConductForm } from "./ConductForm";
+export { default as ConductList } from "./ConductList";
+export { default as CertificateManager } from "./CertificateManager";
+export { default as PortfolioView } from "./PortfolioView";
+export { default as SearchFilterPanel } from "./SearchFilterPanel";
+export { default as Dashboard } from "./Dashboard";
+export { default as ChartAcademic } from "./ChartAcademic";
+export { default as ChartConduct } from "./ChartConduct";
+export { default as SchoolRanking } from "./SchoolRanking";
+export { default as RoleManager } from "./RoleManager";
+export { default as BackupRestore } from "./BackupRestore";
+export { default as NotificationPanel } from "./NotificationPanel";
+export { default as RequireRole } from "./RequireRole";
